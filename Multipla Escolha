@@ -1,0 +1,46 @@
+package multiplaescolha;
+import java.util.Scanner;
+public class MultiplaEscolha {
+
+    public static void main(String[] args) {
+        
+        Scanner sc = new Scanner(System.in);
+        int tentativas = 0;
+        char resposta;
+        boolean acertou = false;
+
+        do {
+            tentativas++;
+
+            System.out.println("\nQual é o resultado de 2 * 5?");
+            System.out.println("(a) 5");
+            System.out.println("(b) 8");
+            System.out.println("(c) 10");
+            System.out.println("(d) 12");
+            System.out.println("(e) 15");
+            System.out.print("Escolha uma opção: ");
+
+            resposta = sc.next().charAt(0);
+
+            switch (resposta) {
+                case 'c':
+                case 'C':
+                    System.out.println("Resposta correta!");
+                    System.out.println("Você acertou na tentativa " + tentativas);
+                    acertou = true;
+                    break;
+
+                default:
+                    if (tentativas < 3) {
+                        System.out.println("Resposta incorreta. Tente novamente.");
+                    }
+            }
+
+        } while (!acertou && tentativas < 3);
+
+        if (!acertou) {
+            System.out.println("Resposta incorreta nas 3 tentativas.");
+        }
+
+    }
+}
